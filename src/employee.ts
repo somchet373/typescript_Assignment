@@ -1,0 +1,40 @@
+// ประกาศ Interface Employee
+interface Employee {
+  id: number;
+  name: string;
+  position: string;
+  salary: number;
+}
+
+// สร้างอาเรย์ employees มีพนักงานอย่างน้อย 3 คน
+const employees: Employee[] = [
+  { id: 1, name: "Somchai", position: "Developer", salary: 30000 },
+  { id: 2, name: "Somsri", position: "Designer", salary: 28000 },
+  { id: 3, name: "Wanchai", position: "Manager", salary: 45000 },
+];
+
+// ฟังก์ชันค้นหาพนักงานด้วยชื่อ
+function findEmployeeByName(name: string): Employee | undefined {
+  return employees.find((emp) => emp.name.toLowerCase() === name.toLowerCase());
+}
+
+// แสดงผลข้อมูลพนักงานทั้งหมด
+console.log("=== ข้อมูลพนักงานทั้งหมด ===");
+employees.forEach((emp) => {
+  console.log(
+    `ID: ${emp.id}, Name: ${emp.name}, Position: ${emp.position}, Salary: ${emp.salary}`
+  );
+});
+
+// ทดลองค้นหาพนักงาน
+const searchName = "Somsri";
+console.log("\n=== ผลการค้นหา ===");
+const found = findEmployeeByName(searchName);
+
+if (found) {
+  console.log(
+    `เจอแล้ว -> ID: ${found.id}, Name: ${found.name}, Position: ${found.position}, Salary: ${found.salary}`
+  );
+} else {
+  console.log("ไม่พบพนักงานชื่อนี้");
+}
